@@ -1,6 +1,6 @@
 # Compre Também — Order Bump para WooCommerce
 
-Oferece um único produto adicional (order bump) na página de checkout do WooCommerce. O cliente escolhe a quantidade e adiciona o produto ao pedido sem sair do checkout, e os totais são recalculados na hora. Compatível com o checkout padrão do WooCommerce e com o plugin [Fluid Checkout](https://wordpress.org/plugins/fluid-checkout/).
+Oferece produtos adicionais (order bump) e opções de embalagem na página de checkout do WooCommerce. O cliente escolhe a quantidade e adiciona o produto ao pedido sem sair do checkout, e os totais são recalculados na hora. Borda, fundo e botão têm cores configuráveis. Compatível com o checkout padrão do WooCommerce e com o plugin [Fluid Checkout](https://wordpress.org/plugins/fluid-checkout/).
 
 ## Instalação
 
@@ -28,11 +28,25 @@ Requer WordPress 5.8+, PHP 7.4+ e WooCommerce 6.0+ ativo.
 
 ## Configuração
 
-1. Acesse **WooCommerce → Compre Também**.
-2. Busque e selecione o produto que será oferecido no checkout.
-3. Marque **Ativo** e clique em **Salvar configurações**.
+Acesse **WooCommerce → Compre Também**. A tela tem duas seções.
 
-A oferta aparece logo acima do botão de finalizar a compra. Ela não é exibida se o produto não estiver publicado, não puder ser comprado ou estiver sem estoque. A quantidade máxima respeita o estoque do produto. Se o produto já estiver no carrinho, o botão passa a atualizar a quantidade.
+### Compre também
+
+1. Marque **Ativo**.
+2. Em **Produtos**, clique em **+ Adicionar produto** e busque cada produto. Arraste para mudar a ordem. Todos aparecem na mesma box, cada um com quantidade e botão próprios.
+3. Escolha a **cor da borda**, do **fundo** e do **botão** (botão vazio usa a cor do tema).
+
+### Embalagem
+
+1. Marque **Ativo**.
+2. Em **Produtos de embalagem**, adicione as opções (ex.: "Embalagem comum" e "Embalagem premium"). Os nomes vêm do cadastro do produto.
+3. Escolha a cor da borda e do fundo.
+
+No checkout, o cliente vê a opção **Sem embalagem** mais uma opção por produto, em radio buttons, e só pode escolher uma. A quantidade da embalagem é sempre 1.
+
+Só produtos simples são aceitos: variações e produtos variáveis não aparecem na busca. Um produto não pode estar nas duas listas. As ofertas ficam logo acima do botão de finalizar a compra (primeiro o "Compre também", depois a embalagem) e não são exibidas para produto não publicado, que não possa ser comprado ou sem estoque. A quantidade máxima respeita o estoque. Se o produto já estiver no carrinho, o botão passa a atualizar a quantidade.
+
+Quem atualiza da versão 1.0.0 não perde o produto já configurado: ele é migrado para a nova lista automaticamente.
 
 ## Notas de versão
 
