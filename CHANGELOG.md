@@ -2,6 +2,10 @@
 
 Todas as mudanças relevantes do plugin ficam registradas aqui.
 
+## [1.1.1] - 2026-12-07
+
+- Organização interna: o código do plugin foi dividido em arquivos dentro da pasta `includes/`. Nenhuma mudança de comportamento nem de configurações.
+
 ## [1.1.0] - 2026-12-07
 
 - **Cores:** novas opções no painel para a cor da borda, do fundo e do botão de adicionar.

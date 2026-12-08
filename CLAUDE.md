@@ -6,13 +6,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Plugin WordPress/WooCommerce "Compre Também — Order Bump": oferece produtos adicionais no checkout, com seletor de quantidade e botão que adiciona/atualiza o item no carrinho via AJAX. Desde a 1.1.0: vários produtos na mesma box, cores configuráveis e uma segunda box de **embalagem** (radio buttons, uma opção só). Precisa funcionar tanto no checkout clássico do WooCommerce quanto no plugin **Fluid Checkout**.
 
-O plugin é intencionalmente **auto-contido em um único arquivo** ([order-bump-for-woocommerce.php](order-bump-for-woocommerce.php)): PHP, CSS e JS inline. Não há build, dependências Composer/npm nem testes automatizados — não crie arquivos de assets separados sem que isso seja pedido.
+O plugin tem só PHP, com CSS e JS **inline** dentro dos métodos. O arquivo principal ([order-bump-for-woocommerce.php](order-bump-for-woocommerce.php)) tem cabeçalho, constantes, a classe `CTOB_Order_Bump` (singleton, hooks) e o bootstrap; a lógica fica em **traits** usados por essa classe, em `includes/`: `trait-ctob-settings.php` (options, cores, migração, elegibilidade), `trait-ctob-admin.php` (tela de configurações), `trait-ctob-frontend.php` (boxes e JS do checkout) e `trait-ctob-ajax.php` (handlers AJAX e busca no carrinho). Constantes de classe ficam no arquivo principal (traits não as suportam no PHP 7.4), e métodos novos vão no trait do assunto. Não há build, dependências Composer/npm nem testes automatizados — não crie arquivos de assets separados (CSS/JS) sem que isso seja pedido.
 
 Repositório: `fredpiuma/order-bump-for-woocommerce` (público, branch `main`). O slug do plugin (pasta dentro do zip de instalação) é `order-bump-for-woocommerce`, embora a pasta local se chame `compre-tambem-order-bump-for-woocommerce`.
 
 ## Comandos
 
-- Checagem de sintaxe: `php -l order-bump-for-woocommerce.php`
+- Checagem de sintaxe: `for f in order-bump-for-woocommerce.php includes/*.php; do php -l $f; done`
 - Testes são manuais, numa instalação WordPress com WooCommerce (e, para compatibilidade, com Fluid Checkout ativo).
 
 ## Arquitetura
@@ -40,7 +40,7 @@ Toda melhoria ou correção entregue vira uma versão nova publicada no GitHub. 
 1. Escolha a versão (SemVer): correção → `X.Y.Z+1`; recurso novo ou melhoria → `X.Y+1.0`; quebra de compatibilidade → `X+1.0.0`.
 2. Atualize a versão em todos estes lugares de `order-bump-for-woocommerce.php`: cabeçalho `Version:` e constante `CTOB_VERSION`.
 3. Acrescente a entrada `## [X.Y.Z] - AAAA-MM-DD` no topo do `CHANGELOG.md`, em português, dizendo o que mudou para quem usa o plugin.
-4. Confira `php -l order-bump-for-woocommerce.php`.
+4. Confira a sintaxe de todos os arquivos PHP (comando acima).
 5. Commit, push da `main`, e crie o release com as notas tiradas do CHANGELOG:
    `gh release create vX.Y.Z --title "Compre Também — Order Bump X.Y.Z" --notes-file <notas.md> --latest`
    (não anexe arquivos: o workflow `.github/workflows/release.yml` gera e anexa `order-bump-for-woocommerce.zip` e `order-bump-for-woocommerce-X.Y.Z.zip`, e falha se a tag não bater com o cabeçalho e a constante).
