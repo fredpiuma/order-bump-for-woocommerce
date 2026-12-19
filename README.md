@@ -44,7 +44,7 @@ Acesse **WooCommerce → Compre Também**. A tela tem duas seções.
 
 No checkout, o cliente vê a opção **Sem embalagem** mais uma opção por produto, em radio buttons, e só pode escolher uma. A quantidade da embalagem é sempre 1.
 
-Só produtos simples são aceitos: variações e produtos variáveis não aparecem na busca. Um produto não pode estar nas duas listas. As ofertas ficam logo acima do botão de finalizar a compra (primeiro o "Compre também", depois a embalagem) e não são exibidas para produto não publicado, que não possa ser comprado ou sem estoque. A quantidade máxima respeita o estoque. Se o produto já estiver no carrinho, o botão passa a atualizar a quantidade.
+Só produtos simples são aceitos: variações e produtos variáveis não aparecem na busca. Um produto não pode estar nas duas listas. As ofertas ficam logo acima do botão de finalizar a compra (primeiro o "Compre também", depois a embalagem); na seção "Exibição" do painel dá para colocá-las abaixo do botão e não são exibidas para produto não publicado, que não possa ser comprado ou sem estoque. A quantidade máxima respeita o estoque. Se o produto já estiver no carrinho, o botão passa a atualizar a quantidade.
 
 Quem atualiza da versão 1.0.0 não perde o produto já configurado: ele é migrado para a nova lista automaticamente.
 

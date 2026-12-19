@@ -270,7 +270,8 @@ JS;
     }
 
     /**
-     * Imprime o CSS e as boxes (order bump e, depois, embalagem) no checkout.
+     * Imprime o CSS e as boxes (order bump e, depois, embalagem) no checkout,
+     * acima ou abaixo do botão de finalizar compra (ver get_position()).
      */
     public function render_bump()
     {

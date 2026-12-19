@@ -85,6 +85,32 @@ trait CTOB_Settings_Trait
     }
 
     /**
+     * Posições aceitas para as boxes no checkout. A chave é o sufixo do hook
+     * woocommerce_review_order_{chave}; a primeira é o padrão.
+     *
+     * @return array
+     */
+    private function get_positions()
+    {
+        return array(
+            'before_submit' => __('Acima do botão de finalizar compra (padrão)', 'compre-tambem'),
+            'after_submit'  => __('Abaixo do botão de finalizar compra', 'compre-tambem'),
+        );
+    }
+
+    /**
+     * Posição salva, com fallback para o padrão (acima do botão).
+     *
+     * @return string
+     */
+    private function get_position()
+    {
+        $position = (string) get_option('ctob_position', 'before_submit');
+
+        return array_key_exists($position, $this->get_positions()) ? $position : 'before_submit';
+    }
+
+    /**
      * Cores padrão (iguais às da versão 1.0.0).
      *
      * @return array

@@ -4,7 +4,7 @@
  * Plugin Name:       Compre Também — Order Bump
  * Plugin URI:        https://www.fredericodecastro.com.br/links
  * Description:       Oferece produtos adicionais (order bump) e opções de embalagem na página de checkout do WooCommerce, com cores personalizáveis. Compatível com o plugin Fluid Checkout.
- * Version:           1.1.1
+ * Version:           1.2.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -21,7 +21,7 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-define('CTOB_VERSION', '1.1.1');
+define('CTOB_VERSION', '1.2.0');
 define('CTOB_PLUGIN_FILE', __FILE__);
 define('CTOB_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('CTOB_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -114,7 +114,8 @@ final class CTOB_Order_Bump
 
         // Frontend / checkout.
         add_action('wp_enqueue_scripts', array($this, 'enqueue_checkout_assets'));
-        add_action('woocommerce_review_order_before_submit', array($this, 'render_bump'), 10);
+        // Acima (padrão) ou abaixo do botão de finalizar compra, conforme a configuração.
+        add_action('woocommerce_review_order_' . $this->get_position(), array($this, 'render_bump'), 10);
 
         // A embalagem é sempre vendida em quantidade 1.
         add_filter('woocommerce_is_sold_individually', array($this, 'pack_sold_individually'), 10, 2);

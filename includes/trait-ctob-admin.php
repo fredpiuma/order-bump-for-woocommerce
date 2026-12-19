@@ -148,6 +148,9 @@ JS;
         update_option('ctob_enabled', isset($_POST['ctob_enabled']) ? '1' : '');
         update_option('ctob_pack_enabled', isset($_POST['ctob_pack_enabled']) ? '1' : '');
 
+        $position = isset($_POST['ctob_position']) ? sanitize_key(wp_unslash($_POST['ctob_position'])) : '';
+        update_option('ctob_position', array_key_exists($position, $this->get_positions()) ? $position : 'before_submit');
+
         foreach ($this->default_colors() as $key => $default) {
             $value = isset($_POST[$key]) ? sanitize_hex_color(wp_unslash($_POST[$key])) : '';
             update_option($key, $value ? $value : $default);
@@ -279,6 +282,7 @@ JS;
         $pack_enabled = (bool) get_option('ctob_pack_enabled', '');
         $product_ids  = $this->clean_ids(get_option('ctob_product_ids', array()));
         $pack_ids     = $this->get_pack_ids();
+        $position     = $this->get_position();
     ?>
         <div class="wrap">
             <h1><?php esc_html_e('Compre Também — Order Bump', 'compre-tambem'); ?></h1>
@@ -342,6 +346,26 @@ JS;
                         $this->render_color_row('ctob_pack_color_border', __('Cor da borda', 'compre-tambem'));
                         $this->render_color_row('ctob_pack_color_bg', __('Cor do fundo', 'compre-tambem'));
                         ?>
+                    </tbody>
+                </table>
+
+                <hr />
+
+                <h2><?php esc_html_e('Exibição', 'compre-tambem'); ?></h2>
+
+                <table class="form-table" role="presentation">
+                    <tbody>
+                        <tr>
+                            <th scope="row"><label for="ctob_position"><?php esc_html_e('Posição no checkout', 'compre-tambem'); ?></label></th>
+                            <td>
+                                <select id="ctob_position" name="ctob_position">
+                                    <?php foreach ($this->get_positions() as $key => $label) : ?>
+                                        <option value="<?php echo esc_attr($key); ?>" <?php selected($position, $key); ?>><?php echo esc_html($label); ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                                <p class="description"><?php esc_html_e('Vale para as duas boxes ("Compre também" e embalagem), que aparecem sempre nessa ordem.', 'compre-tambem'); ?></p>
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
 

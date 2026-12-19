@@ -2,6 +2,10 @@
 
 Todas as mudanças relevantes do plugin ficam registradas aqui.
 
+## [1.2.0] - 2026-12-19
+
+- **Posição no checkout:** nova opção no painel (seção "Exibição") para escolher onde as ofertas aparecem: acima do botão de finalizar compra (padrão, como antes) ou abaixo dele. Vale para as duas boxes, "Compre também" e embalagem.
+
 ## [1.1.1] - 2026-12-07
 
 - Organização interna: o código do plugin foi dividido em arquivos dentro da pasta `includes/`. Nenhuma mudança de comportamento nem de configurações.
